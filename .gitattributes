@@ -1,0 +1,6 @@
+pack/*.bin -text
+*.wasm -text
+*.png -text
+*.js text eol=lf
+*.html text eol=lf
+*.json text eol=lf
