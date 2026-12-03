@@ -2,7 +2,7 @@
 // Reassemble the unchanged Godot pack from files that fit the repository limits.
 window.InvokadorPackLoader = {
   async start(engine, options = {}) {
-    const manifestResponse = await fetch('pack.manifest.json');
+    const manifestResponse = await fetch('pack.manifest.json?v=20261203-balance', { cache: 'no-store' });
     if (!manifestResponse.ok) throw new Error('No se pudo cargar el juego. RecargÃ¡ para reintentar.');
     const manifest = await manifestResponse.json();
     const pack = new Uint8Array(manifest.totalSize);
@@ -19,7 +19,7 @@ window.InvokadorPackLoader = {
     async function download(chunk) {
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
-          const response = await fetch(chunk.path);
+          const response = await fetch(chunk.path + "?v=" + chunk.sha256.slice(0,16));
           if (!response.ok) throw new Error('HTTP ' + response.status);
           const data = new Uint8Array(await response.arrayBuffer());
           if (data.byteLength !== chunk.size) throw new Error('Incomplete download');
